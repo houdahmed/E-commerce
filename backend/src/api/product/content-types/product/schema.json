@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "productImag": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "productTitel": {
+      "type": "string",
+      "required": true
+    },
+    "productDesq": {
+      "type": "text",
+      "required": true
+    },
+    "productRyting": {
+      "type": "decimal",
+      "required": true
+    },
+    "productNmbr": {
+      "type": "decimal",
+      "required": true
+    },
+    "productCategory": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "men",
+        "women"
+      ]
+    }
+  }
+}
