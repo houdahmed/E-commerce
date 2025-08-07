@@ -1,8 +1,16 @@
 import { AddShoppingCartOutlined } from "@mui/icons-material";
-import { Box, Button, Stack, Typography } from "@mui/material";
-import React from "react";
+import {
+  Box,
+  Button,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from "@mui/material";
+import React, { useState } from "react";
 
-export default function ProuductDetails() {
+export default function ProuductDetails({ clickedProduct }) {
+  const [selectedImg, setselectedImg] = useState(0);
   return (
     <Box
       sx={{
@@ -15,44 +23,64 @@ export default function ProuductDetails() {
       <Box sx={{ display: "flex" }}>
         <img
           width={360}
-          src="src\images\Messenger_creation_5c87ed01-d936-41ca-a541-b53a2c594a82.jpeg"
+          src={
+            clickedProduct?.productImag?.[selectedImg]?.url || "/fallback.jpg"
+          }
           alt=""
         />
       </Box>
 
       <Box sx={{ py: 2, textAlign: { xs: "center", sm: "left" } }}>
-        <Typography variant="h5">
-          {/* {clickedProduct.attributes.productTitle} */}
-          womenfchi,
-        </Typography>
+        <Typography variant="h5">{clickedProduct?.productTitel}</Typography>
         <Typography my={0.4} fontSize={"22px"} color={"crimson"} variant="h6">
-          {/* ${clickedProduct.attributes.productPrice} */}
-          $12.55
+          ${clickedProduct?.productNmbr}
         </Typography>
-        <Typography variant="body1">
-          {/* {clickedProduct.attributes.productDescription} */}
-          hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
-        </Typography>
+        <Typography variant="body1">{clickedProduct?.productDesq}</Typography>
         <Stack
           sx={{ justifyContent: { xs: "center", sm: "left" } }}
           direction={"row"}
           gap={1}
           my={2}
         >
-          {["src/images/banner-15.jpg", "src/images/banner-16.jpg"].map(
-            (item) => {
+          <ToggleButtonGroup
+            value={selectedImg}
+            exclusive
+            sx={{
+              ".Mui-selected": {
+                border: "1px solid royalblue !important",
+                borderRadius: "5px !important",
+                opacity: "1",
+                backgroundColor: "initial",
+              },
+            }}
+          >
+            {clickedProduct?.productImag?.map((item, index) => {
               return (
-                <img
-                  style={{ borderRadius: 3 }}
-                  height={100}
-                  width={90}
-                  key={item}
-                  src={item}
-                  alt=""
-                />
+                <ToggleButton
+                  key={item.id}
+                  value={index}
+                  sx={{
+                    width: "110px",
+                    height: "110px",
+                    mx: 1,
+                    p: "0",
+                    opacity: "0.5",
+                  }}
+                >
+                  <img
+                    onClick={() => {
+                      setselectedImg(index);
+                    }}
+                    style={{ borderRadius: 3 }}
+                    height={100}
+                    width={90}
+                    src={item.url}
+                    alt=""
+                  />
+                </ToggleButton>
               );
-            }
-          )}
+            })}
+          </ToggleButtonGroup>
         </Stack>
 
         <Button

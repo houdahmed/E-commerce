@@ -20,12 +20,15 @@ import {
 import React, { useState } from "react";
 import ProuductDetails from "./ProuductDetails";
 import { useGetProductByNameQuery } from "../../redux/Product";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function Main() {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
   const handleAlignment = (event, newValue) => {
-    setmyDate(newValue);
+    if (newValue !== null) {
+      setmyDate(newValue);
+    }
   };
 
   const handleClickOpen = () => {
@@ -138,59 +141,76 @@ export default function Main() {
           flexWrap={"wrap"}
           justifyContent={"space-between"}
         >
-          {data.data.map((item) => {
-            return (
-              <Card
-                sx={{
-                  maxWidth: 333,
-                  mt: 6,
-                  ":hover .MuiCardMedia-root ": {
-                    rotate: "1deg",
-                    scale: "1.1",
-                    transition: "0.35s",
-                  },
-                }}
-              >
-                <CardMedia
-                  sx={{ height: 277 }}
-                  // @ts-ignore
-                  image={`${item.productImag[0]?.url}`}
-                  title="green iguana"
-                />
-                <CardContent>
-                  <Stack
-                    direction={"row"}
-                    justifyContent={"space-between"}
-                    alignItems={"center"}
-                  >
-                    <Typography gutterBottom variant="h6" component="div">
-                      {item.productTitle || item.productTitel}
-                    </Typography>
-
-                    <Typography variant="subtitle1" component="p">
-                      ${item.productNmbr}
-                    </Typography>
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary">
-                    {item.productDesq}
-                  </Typography>
-                </CardContent>
-                <CardActions sx={{ justifyContent: "space-between" }}>
-                  <Button size="small" onClick={handleClickOpen}>
-                    <AddShoppingCartOutlined sx={{ mr: 1 }} fontSize="small" />
-                    add to cart
-                  </Button>
-                  <Rating
-                    precision={0.1}
-                    value={item.productRyting}
-                    size="medium"
-                    name="read-only"
-                    readOnly
+          <AnimatePresence>
+            {data.data.map((item) => {
+              return (
+                <Card
+                  component={motion.section}
+                  layout
+                  initial={{ transform: "scale(0)" }}
+                  animate={{ transform: "scale(1)" }}
+                  transition={{ duration: 1.6, type: "spring", stiffness: 100 }}
+                  key={item.id}
+                  sx={{
+                    maxWidth: 333,
+                    mt: 6,
+                    ":hover .MuiCardMedia-root ": {
+                      rotate: "1deg",
+                      scale: "1.1",
+                      transition: "0.35s",
+                    },
+                  }}
+                >
+                  <CardMedia
+                    sx={{ height: 277 }}
+                    // @ts-ignore
+                    image={`${item.productImag[0]?.url}`}
+                    title="green iguana"
                   />
-                </CardActions>
-              </Card>
-            );
-          })}
+                  <CardContent>
+                    <Stack
+                      direction={"row"}
+                      justifyContent={"space-between"}
+                      alignItems={"center"}
+                    >
+                      <Typography gutterBottom variant="h6" component="div">
+                        {item.productTitle || item.productTitel}
+                      </Typography>
+
+                      <Typography variant="subtitle1" component="p">
+                        ${item.productNmbr}
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" color="text.secondary">
+                      {item.productDesq}
+                    </Typography>
+                  </CardContent>
+                  <CardActions sx={{ justifyContent: "space-between" }}>
+                    <Button
+                      size="small"
+                      onClick={() => {
+                        handleClickOpen();
+                        setclickedProduct(item);
+                      }}
+                    >
+                      <AddShoppingCartOutlined
+                        sx={{ mr: 1 }}
+                        fontSize="small"
+                      />
+                      add to cart
+                    </Button>
+                    <Rating
+                      precision={0.1}
+                      value={item.productRyting}
+                      size="medium"
+                      name="read-only"
+                      readOnly
+                    />
+                  </CardActions>
+                </Card>
+              );
+            })}
+          </AnimatePresence>
         </Stack>
         <Dialog
           sx={{ ".MuiPaper-root": { minWidth: { xs: "100%", md: 800 } } }}
@@ -210,7 +230,7 @@ export default function Main() {
           >
             <Close />
           </IconButton>
-          <ProuductDetails />
+          <ProuductDetails clickedProduct={clickedProduct} />
         </Dialog>
       </Container>
     );
